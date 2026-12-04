@@ -1,0 +1,26 @@
+{
+  "name": "integracion_automation_gaby_ro",
+  "version": "1.0.0",
+  "description": "Poyecto colaborativo Gaby y ro de QA Automation orientado a la automatización de pruebas UI y API con Playwright y TypeScript, aplicando buenas prácticas de control de versiones con Git, trabajo colaborativo en GitHub e integración continua (CI/CD).",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GabrielaBrun/integracion_automation_gaby_ro.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/GabrielaBrun/integracion_automation_gaby_ro/issues"
+  },
+  "homepage": "https://github.com/GabrielaBrun/integracion_automation_gaby_ro#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10"
+  }
+}
