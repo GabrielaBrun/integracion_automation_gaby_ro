@@ -12,6 +12,13 @@ test.describe('Test de Home page', () => {
         await expect(page).toHaveURL('/')
 
     })
+
+})
+
+test.describe('Test Sección Our Rooms', () => {
+
+
+
     test('TC2 Verificar la sección Our Rooms.', async ({ page }) => {
         const homePage = new HomePage(page);
 
@@ -37,34 +44,55 @@ test.describe('Test de Home page', () => {
             await expect(homePage.singleTitle).toHaveText("Single");
             await expect(homePage.singleTitle).toBeVisible()
         })
-        
+
         await test.step('3. Verificar descripcion de la card "Single"', async () => {
             await expect(homePage.singleRoomDescription).toBeVisible()
         })
-        
+
         await test.step('4. Verificar presencia del botón "book now" de la card "single"', async () => {
             await expect(homePage.singleRoomBookNowButton).toBeEnabled()
             await expect(homePage.singleRoomBookNowButton).toBeVisible();
         })
-        
-                
+
+
     })
     test('TC4: Verificar funcionamiento del botón "Book now" de la card Single', async ({ page }) => {
-    const homePage = new HomePage(page);
+        const homePage = new HomePage(page);
 
-    await test.step('1. Ir a la página principal', async () => {
-        await homePage.navigateToHome();
-    });
+        await test.step('1. Ir a la página principal', async () => {
+            await homePage.navigateToHome();
+        });
 
-    await test.step('2. Hacer clic en el botón "Book now" de Single', async () => {
-        await homePage.clickSingleRoomBookNowButton();
-    });
+        await test.step('2. Hacer clic en el botón "Book now" de Single', async () => {
+            await homePage.clickSingleRoomBookNowButton();
+        });
 
-    await test.step('3. Verificar redirección a la página de reserva', async () => {
-        await expect(page).toHaveURL(/\/reservation\/1\?/);
+        await test.step('3. Verificar redirección a la página de reserva', async () => {
+            await expect(page).toHaveURL(/\/reservation\/1\?/);
+        });
     });
-});
-    
+    test('TC5:Verificar elementos de la card "Double"', async ({ page }) => {
+        const homePage = new HomePage(page);
+
+        await test.step('1. Ir a la pagina principal', async () => {
+            await homePage.navigateToHome()
+        })
+        await test.step('2.Verificar titulo "double" ', async () => {
+            await expect(homePage.doubleTitle).toHaveText("Double")
+            await expect(homePage.doubleTitle).toBeVisible()
+        })
+        await test.step('3."Verificar descripcion de la card "double"', async () => {
+            await expect(homePage.doubleRoomDescription).toBeVisible()
+
+        })
+
+        await test.step('4.Verificar presencia del botón "book now" de la card "double"', async () => {
+            await expect(homePage.doubleRoomBookNowButton).toBeEnabled()
+        })
+
+
+    })
+
 
 })
 
