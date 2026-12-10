@@ -44,7 +44,7 @@ export class HomePage {
     }
     // Navigate to Home
     async navigateToHome() {
-        await this.page.goto('/');
+        await this.page.goto('https://automationintesting.online/');
     }
 
     // Single Room
