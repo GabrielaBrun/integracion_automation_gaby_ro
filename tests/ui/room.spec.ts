@@ -93,6 +93,30 @@ test.describe('Test Sección Our Rooms', () => {
 
     })
 
+    test('TC6: Verificar elementos de la card "Suite"', async ({ page }) => {
+
+    const homePage = new HomePage(page);
+
+    await test.step('1. Ir a la página principal', async () => {
+        await homePage.navigateToHome()
+    })
+
+    await test.step('2. Verificar título "Suite"', async () => {
+        await expect(homePage.suiteTitle).toHaveText("Suite")
+        await expect(homePage.suiteTitle).toBeVisible()
+    })
+
+    await test.step('3. Verificar descripción de la card "Suite"', async () => {
+        await expect(homePage.suiteRoomDescription).toBeVisible()
+    })
+
+    await test.step('4. Verificar botón "Book now" de la card "Suite"', async () => {
+        await expect(homePage.suiteRoomBookNowButton).toBeVisible()
+        await expect(homePage.suiteRoomBookNowButton).toBeEnabled()
+    })
+
+})
+
 
 })
 
