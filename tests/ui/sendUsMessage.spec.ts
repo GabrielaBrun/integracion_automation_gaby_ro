@@ -11,6 +11,10 @@ test.describe('Test de Home page', () => {
         })
         await expect(page).toHaveURL('https://automationintesting.online/')
 
+        await expect(
+    page.getByRole('heading', { name: 'Our Rooms', exact: true })
+).toBeVisible({ timeout: 15000 });
+
     })
 
 })
