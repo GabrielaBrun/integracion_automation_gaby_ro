@@ -1,20 +1,58 @@
-import { test, expect } from '@playwright/test'
-import { HomePage } from '../../src/pages/HomePage'
+import { test, expect } from '@playwright/test';
+import { HomePage } from '../../src/pages/HomePage';
+import { SendUsAMessage } from '../../src/pages/SendUsAMessagePage';
 
-test.describe('Test de Home page', () => {
+test.describe('Test de Home Page', () => {
 
-    test('TC1: Ingresar a la página principal.', async ({ page }) => {
-        const homePage = new HomePage(page);
+    let homePage: HomePage;
+    let sendUsAMessage: SendUsAMessage;
 
-        await test.step('Ir a la HomePage', async () => {
-            await homePage.navigateToHome()
-        })
-        await expect(page).toHaveURL('https://automationintesting.online/')
+    test.beforeEach(async ({ page }) => {
 
-        await expect(
-    page.getByRole('heading', { name: 'Our Rooms', exact: true })
-).toBeVisible({ timeout: 15000 });
+        homePage = new HomePage(page);
+        sendUsAMessage = new SendUsAMessage(page);
 
-    })
+        await homePage.navigateToHome();
 
-})
+    });
+
+    test('TC1: Ingresar a la página principal', async ({ page }) => {
+
+        await test.step('Validar URL de la página principal', async () => {
+
+            await expect(page).toHaveURL('/');
+
+        });
+
+        await test.step('Validar visualización de Our Rooms', async () => {
+
+            await expect(
+                page.getByRole('heading', { name: 'Our Rooms', exact: true })
+            ).toBeVisible({ timeout: 15000 });
+
+        });
+
+    });
+
+    test('TC2: Validar visualización del formulario', async () => {
+
+        await test.step('Validar visualización de los campos', async () => {
+
+            await expect(sendUsAMessage.nameInput).toBeVisible();
+            await expect(sendUsAMessage.emailInput).toBeVisible();
+            await expect(sendUsAMessage.phoneInput).toBeVisible();
+            await expect(sendUsAMessage.subjectInput).toBeVisible();
+            await expect(sendUsAMessage.messageInput).toBeVisible();
+
+        });
+
+        await test.step('Validar botón Submit', async () => {
+
+            await expect(sendUsAMessage.submitButton).toBeVisible();
+            await expect(sendUsAMessage.submitButton).toBeEnabled();
+
+        });
+
+    });
+
+});

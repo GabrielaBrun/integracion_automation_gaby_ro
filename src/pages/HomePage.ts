@@ -62,3 +62,5 @@ export class HomePage {
         await this.suiteRoomBookNowButton.click();
     }
 }
+
+
