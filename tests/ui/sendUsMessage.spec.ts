@@ -44,14 +44,18 @@ test.describe('Test de Home Page', () => {
             await expect(sendUsAMessage.subjectInput).toBeVisible();
             await expect(sendUsAMessage.messageInput).toBeVisible();
 
+            // Validación anterior: campo Name vacío
+            await expect(sendUsAMessage.nameInput).toHaveValue('');
+
+            // Nueva validación: campo Email vacío
+            await expect(sendUsAMessage.emailInput).toHaveValue('');
+
         });
 
         await test.step('Validar botón Submit', async () => {
 
             await expect(sendUsAMessage.submitButton).toBeVisible();
             await expect(sendUsAMessage.submitButton).toBeEnabled();
-
-            // Nueva validación
             await expect(sendUsAMessage.submitButton).toHaveText('Submit');
 
         });
