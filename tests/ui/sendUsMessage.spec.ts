@@ -34,10 +34,11 @@ test.describe('Test de Home Page', () => {
 
     });
 
-    test('TC2: Validar visualización del formulario', async () => {
+    test('TC2: Validar visualización del botón Check Availability', async ({ page }) => {
 
-        await test.step('Validar visualización de los campos', async () => {
+        await test.step('Validar botón Check Availability', async () => {
 
+            await expect(page.getByRole('button', { name: 'Check Availability' })).toBeVisible();
             await expect(sendUsAMessage.nameInput).toBeVisible();
             await expect(sendUsAMessage.emailInput).toBeVisible();
             await expect(sendUsAMessage.phoneInput).toBeVisible();
