@@ -1,3 +1,4 @@
+
 import { test, expect } from '@playwright/test';
 import { HomePage } from '../../src/pages/HomePage';
 import { SendUsAMessage } from '../../src/pages/SendUsAMessagePage';
@@ -43,6 +44,9 @@ test.describe('Test de Home Page', () => {
             await expect(sendUsAMessage.phoneInput).toBeVisible();
             await expect(sendUsAMessage.subjectInput).toBeVisible();
             await expect(sendUsAMessage.messageInput).toBeVisible();
+
+            // Nueva validación: comprobar que el campo Name esté vacío
+            await expect(sendUsAMessage.nameInput).toHaveValue('');
 
         });
 
