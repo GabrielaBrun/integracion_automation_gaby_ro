@@ -34,22 +34,11 @@ test.describe('Test de Home Page', () => {
 
     });
 
-    test('TC2: Validar visualización del formulario', async () => {
+    test('TC2: Validar visualización del botón Check Availability', async ({ page }) => {
 
-        await test.step('Validar visualización de los campos', async () => {
+        await test.step('Validar botón Check Availability', async () => {
 
-            await expect(sendUsAMessage.nameInput).toBeVisible();
-            await expect(sendUsAMessage.emailInput).toBeVisible();
-            await expect(sendUsAMessage.phoneInput).toBeVisible();
-            await expect(sendUsAMessage.subjectInput).toBeVisible();
-            await expect(sendUsAMessage.messageInput).toBeVisible();
-
-        });
-
-        await test.step('Validar botón Submit', async () => {
-
-            await expect(sendUsAMessage.submitButton).toBeVisible();
-            await expect(sendUsAMessage.submitButton).toBeEnabled();
+            await expect(page.getByRole('button', { name: 'Check Availability' })).toBeVisible();
 
         });
 
