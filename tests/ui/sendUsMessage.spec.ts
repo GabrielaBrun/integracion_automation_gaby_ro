@@ -51,6 +51,9 @@ test.describe('Test de Home Page', () => {
             await expect(sendUsAMessage.submitButton).toBeVisible();
             await expect(sendUsAMessage.submitButton).toBeEnabled();
 
+            // Nueva validación
+            await expect(sendUsAMessage.submitButton).toHaveText('Submit');
+
         });
 
     });
